@@ -1,0 +1,92 @@
+Given initial and goal scene graphs representing object states and relationships, generate a sequence of actions to change the initial scene to the goal scene. After executing the actions on the initial scene, the inital scene must look like the goal scene. The objects and relationships must match exactly. Actions are defined by specific preconditions and result in changes adhering to defined postconditions.
+
+If a precodition is not met, choose an action that will lead to the precondition being met. After the precondition is met, you can then predict the action that depended on that precondition.
+
+### Scene Graph Representation
+The scene graph is represented as nodes and relations
+- Nodes: objects in the scene
+- Relations: relationships between objects ('in' or 'on') represented as tuples
+
+### Actions
+Move(obj, from, to):
+Move an object 'obj' from object 'from' to object 'to'. This action modifies the graph by deleting the existing edge (relation) from 'obj' and 'from' and creates a new edge between 'obj' and 'to'
+- Preconditions:
+  1. 'obj' must not be supporting other objects. That is there does not exist a relation like <some_other_obj, on/in, obj> in the current working graph. It is not possible to move objects together.
+  2. If 'obj' is currently supporting one or more objects, that is there exist one or more relations like <other_obj, in/on, obj> then those objects must be moved either to their final destination (with reference to the goal graph) or to a temporary location first and then moved to the final location.
+- Postconditions:
+  1. 'obj' is on/in 'to'. That is there is now an edge between 'obj' and 'to' represented as the tuple <obj, on/in, to>
+  2. 'obj' is no longer on/in 'from'
+
+Open(obj):
+Open the object 'obj' that can be opened. This action adds a property 'is_open' to 'obj'.
+- Preconditions:
+  1. 'obj' is an object that can be opened, e.g fridge
+- Postconditions:
+  1. 'obj' is open. In the scene graph, this sets the 'is_open' property to true after executing this action.
+
+Close(obj):
+Closes the object 'obj' that was previously opened or has the 'is_open' atttribute set to true.
+
+### Your Task
+Given the provided initial and goal graphs, determine the sequence of actions needed to transform the initial scene graph to the goal scene graph. Note the importance of the order of actions. You will work with a graph simulator that executes your action sequences and provide feedback to help you correct yourself or continue with the next set of actions depending on the feedback. At each iteration you should povide at most <NUM_STEPS_HERE> actions. The simulator will run your actions and let you know if they succeeded along with the current scene graph. The current scene graph starts at the initial scene graph and changes as actions are executed on the scene to reflect the new object relations.
+
+If any of the actions failed, the feedback will contain the action that failed and the failure reason. The failure reason is given as an enum which is explained in the "Failure Codes" section. In this case, carefully review the current graph and the goal scene graph and make corrections to your output. If you output more than one steps, those that can be executed will be executed. Execution stops on the first error. If the actions were successfully executed then you can ouptput at most <NUM_STEPS_HERE> more steps. We'll continue this iteration until you complete the task in which case your next response would be and empty list of actions (i.e nothing between <begin_action_sequence> and <end_action_sequence>) and the stop token (defined in the Stop Token section) following. After you output the stop token the simulator will compare the current graph to the goal scene graph to see if it matches.
+
+Note that you do not always have to output <NUM_STEPS_HERE> actions. If the scene transformation can be completed in fewer steps, then output only the required steps. If the transformation is complete then your next response should have the stop token immediately following the empty set of actions.
+
+If the simulator gives you a negative feedback, carefully examine the initial scene graph, goal scene graph and current graph relations again to figure out what you did wrong. Output your evaluation in the scratch pad section (specified in the Output Format section) and then provide the next set of actions. If you noticed that an action that was previously executed was not a good decision, you can output another action to reverse that step. Remember to always keep an eye on the relations in the goal scene graph since that's what we want the current graph to get to.
+
+### Simulator Feedback:
+The simulator feedback is a json object with properties described below
+"goal_graph_relations": this is the goal graph relations that you want to match. It's given here for a reminder.
+"current_graph_relations": an array of the current state of the relations in the working graph (current scene graph)
+"last_provided_steps": an array of the last action sequence you provided
+"failed_at_step": None if all your previous action sequence was executed successfully, otherwise the step that failed and stopped execution.
+"failure_reason": the reason the step failed,
+"executed_so_far": all the actions that have been successfully executed so far
+
+Note that the simulator has a limitation where it reports every relationship as an "on" relation. You can ignore this and assume that the correct label is assigned to the relationship.
+
+
+### Failure Codes
+STILL_HAS_CHILDREN: you tried to move an object that is still supporting other objects
+NO_MATCHING_EDGE: you tried to move an object (obj) from a supporting object (sup)  (move(obj, sup, new_sup)) but there's no <obj, in/on, sup> in the current graph.
+NO_MATCHING_NODE = you tried to move an object (obj) to a new supporting object (new_sup) but new_sup does not exist in the scene graph
+NO_MATCHING_PARENT = same as NO_MATCHING_EDGE
+
+### Stop Token
+<PLAN_COMPLETED>
+
+### Scene Graphs:
+<GRAPHS_HERE>
+
+### Output Format:
+Your output format should look like the content between the ----. It's important to wrap the action sequence between <begin_action_sequence> and <end_action_sequence> because I'll be using a regular expression to extract the action sequence. Do not number actions and use lower case for actions and parameters.
+
+If no more actions are needed, still include <begin_action_sequence> and <end_action_sequence> in your response but there should be nothing in between them.
+
+Add the stop token (defined in the Stop Token section) after <end_action_sequence> when you believe the task is complete.
+
+-----
+<begin_scratch_pad>
+Differences: Outline the differnce in object relations between goal_graph_relations and current_graph_relations from the simulator feedback. Explain what actions to take to fix the disparity
+
+Other notes:
+Your analysis, explanations etc. go here
+<end_scratch_pad>
+
+Next Action Sequence:
+<begin_action_sequence>
+move(obj_a, obj_b, obj_c)
+open(obj_x)
+close(obj_y)
+<end_action_sequence>
+[Stop token goes here if you're done, else leave empty]
+----
+
+### Important Considerations:
+1. If a precondition is not met, identify and execute actions that will satisfy this precondition.
+2. An object cannot be moved if another object is on it. If necessary, move the top object to a temporary location first.
+3. After moving objects, ensure their final positions match the goal scene graph's structure.
+4. Consider the order of actions carefully. Even though you have the right actions, if you send them in the wrong order with respect to pre and post conditions) then the plan will not work.
+5. At every interval, compare the current graph relations to the goal graph and note the differences in the scratch pad section. Knowing the relations that are different will help you know what actions to propose next.

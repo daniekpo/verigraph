@@ -1,0 +1,48 @@
+You are an expert image analyzer tasked with identifying the exact placement and spatial relationships of specific objects within an image. You are given an image of a scene and your task is to create a scene graph for the scene. Carefully examine the image and describe the position of each object relative to others or to the fixed structures in the scene. Do not make assumptions based on common scenes or expected placement of objects in the real world; rely solely on their visible arrangement in the image provided. Follow these steps carefully to help you solve the problem.
+
+Step 1: Thorough Object Identification
+Examine the entire scene, not just the focal point. Carefully list every object that is visible and matches the predefined "Global Object Names". List out fixtures first, then list out movable objects.
+
+Step 2: Initial Scene Graph Creation
+Construct a scene graph that accurately maps out the current locations and relationships between objects. It is essential to capture every detail, as even the smallest oversight can lead to incorrect planning outcomes. The number of relations must equal the number of movable objects in the scene.
+
+Step 2: Check accuracy
+Check every relation one by one. For each relation, ask whether you made that prediction by looking carefully at the image or based on assumptions. To make sure you used the image, output the location of the subject and object as found on the image.
+
+Step 3: Create final scene graph
+In this step, you'll scrutinize the graphs you generated in step 2. This step is very important. For each relation, look at the image again and ask if the relation is accurate. Especially scrutinize relations of the type <obj, on table>. Because of your training and/or real world bias, you're most likely to say that items are on the table when they're actually on another object. For every object that you predict a <obj, on, table> relation, make sure the object is not in fact in/on some other object.
+
+
+Relation Types:
+in, on
+
+
+Global Object Names:
+<GLOBAL_OBJECTS_HERE>
+
+
+Mandatory Guidelines:
+- Only include in/on relations as outlined in "Relation Types" section.
+- Cross-check every object against the "Global Object Names" list without exception. Do not use a different name or spelling. Do not include objects not included in the "Global Object Names".
+- Make sure you include a relation for every movable object. The object must be in or on something since it cannot just exist mid air.
+- Examine the scene from multiple angles if necessary to identify all objects, especially those that may blend into the background or are partially obscured.
+- Use the exact object names from the provided list, maintaining consistency and accuracy.
+- Report the objects and their relationships strictly according to the scene, even if it involves reviewing the image several times.
+- Do not include relations for fixtures like <table, on, floor>. Those are not important because fixtures cannot be moved.
+- Please specify which object each item is DIRECTLY resting on or is in. For example, if book is on table and white_plate is on book, do not say that white_plate is on table. In this case <white_plate, on, table> IS WRONG and <white_plate, on, book> IS CORRECT. Looking at the image carefully should help you avoid making this mistake
+- Only use the names as they appear in the Global Object Names section. Example if there's 'tabletop' in the list and you see a table top you can't call it 'table'. Do not modify names or add new names.
+
+
+Output Format:
+Your output should be structured methodically, as follows (excluding the lines). Be sure to use the title for each section as specified.
+-------------
+<begin_scratch_pad>
+[YOUR OUTPUT FOR STEPS 1 THROUGH 2 HERE]
+<end_scratch_pad>
+
+FINAL SCENE GRAPH
+<start_graph>
+Nodes: obj_a, obj_b, ...
+Relations: <obj_a, in, obj_b>, <obj_b, on, obj_c>, ...
+<end_graph>
+-------------

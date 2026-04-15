@@ -1,0 +1,59 @@
+{
+    "include": [
+        ".",
+    ],
+    "exclude": [
+        "**/node_modules",
+        "**/__pycache__",
+        ".git"
+    ],
+    "extraPaths": [
+    ],
+    "executionEnvironments": [
+        {
+            "root": ".",
+            "pythonVersion": "3.10",
+            "pythonPlatform": "Linux",
+            "extraPaths": [
+            ]
+        }
+    ],
+    "reportMissingImports": false,
+    "reportMissingTypeStubs": false,
+    "reportReturnType": false,
+    "reportGeneralTypeIssues": false,
+    "reportOptionalMemberAccess": false,
+    "reportOptionalSubscript": false,
+    "reportOptionalIterable": false,
+    "reportOptionalContextManager": false,
+    "reportOptionalOperand": false,
+    "reportUntypedFunctionDecorator": false,
+    "reportUntypedClassDecorator": false,
+    "reportUntypedBaseClass": false,
+    "reportUntypedNamedTuple": false,
+    "reportIncompatibleMethodOverride": false,
+    "reportIncompatibleVariableOverride": false,
+    "reportInconsistentConstructor": false,
+    "reportMissingSuperCall": false,
+    "reportFunctionMemberAccess": false,
+    "reportUnnecessaryIsInstance": false,
+    "reportUnnecessaryComparison": false,
+    "reportSelfClsParameterName": false,
+    "reportImplicitStringConcatenation": false,
+    "reportUnknownParameterType": false,
+    "reportUnknownArgumentType": false,
+    "reportUnknownLambdaType": false,
+    "reportUnknownVariableType": false,
+    "reportUnknownMemberType": false,
+    "reportMissingTypeArgument": false,
+    "reportInvalidTypeVarUse": false,
+    "reportCallInDefaultInitializer": false,
+    "reportMissingParameterType": false,
+    "reportAttributeAccessIssue": false,
+    "reportIndexIssue": false,
+    "reportOperatorIssue": false,
+    "reportArgumentType": false,
+    "reportCallIssue": false,
+    "reportAny": "none",
+    "reportUnannotatedClassAttribute": false,
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verigraph"
+version = "0.1.0"
+description = "VeriGraph: scene graphs for execution-verifiable robot planning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "openai",
+    "networkx[default]",
+    "python-dotenv",
+    "tqdm",
+    "natsort",
+    "google-generativeai",
+    "ollama",
+    "hydra-core",
+    "scikit-image",
+    "pyzmq",
+    "omegaconf",
+    "Pillow",
+    "matplotlib",
+    "open_clip_torch",
+    "opencv-python",
+    "scipy",
+    "typing_extensions",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["verigraph*"]
+
+[tool.setuptools.package-data]
+"verigraph.config" = ["*.yaml"]

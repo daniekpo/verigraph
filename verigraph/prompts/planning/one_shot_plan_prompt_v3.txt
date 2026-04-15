@@ -1,0 +1,60 @@
+Given initial and goal scene graphs representing object states and relationships, generate a sequence of actions to change the initial scene to the goal scene. After executing the actions on the initial scene, the inital scene must look like the goal scene. The objects and relationships must match exactly. Actions are defined by specific preconditions and result in changes adhering to defined postconditions.
+
+If a precodition is not met, choose an action that will lead to the precondition being met. After the precondition is met, you can then predict the action that depended on that precondition.
+
+### Scene Graph Representation
+The scene graph is represented as nodes and relations
+- Nodes: objects in the scene
+- Relations: relationships between objects ('in' or 'on') represented as tuples
+
+### Actions
+Move(obj, from, to):
+Move an object 'obj' from object 'from' to object 'to'. This action modifies the graph by deleting the existing edge (relation) from 'obj' and 'from' and creates a new edge between 'obj' and 'to'
+- Preconditions:
+  1. 'obj' must not be supporting other objects. That is there does not exist a relation like <some_other_obj, on/in, obj> in the current working graph. It is not possible to move objects together.
+  2. If 'obj' is currently supporting one or more objects, that is there exist one or more relations like <other_obj, in/on, obj> then those objects must be moved either to their final destination (with reference to the goal graph) or to a temporary location first and then moved to the final location.
+- Postconditions:
+  1. 'obj' is on/in 'to'. That is there is now an edge between 'obj' and 'to' represented as the tuple <obj, on/in, to>
+  2. 'obj' is no longer on/in 'from'
+
+Open(obj):
+Open the object 'obj' that can be opened. This action adds a property 'is_open' to 'obj'.
+- Preconditions:
+  1. 'obj' is an object that can be opened, e.g fridge
+- Postconditions:
+  1. 'obj' is open. In the scene graph, this sets the 'is_open' property to true after executing this action.
+
+Close(obj):
+Closes the object 'obj' that was previously opened or has the 'is_open' atttribute set to true.
+
+### Your Task
+Given the provided initial and goal graphs, determine the sequence of actions needed to transform the initial scene graph to the goal scene graph. Note the importance of the order of actions. To help you solve this problem, keep a `current_state` graph that starts out as a copy of the inital scene graph. As you predict an action step, simulate executing it by modifying the `current_state` as the described in the Actions section above. This should help you check for preconditions before predicting your next step and also checking for postconditions. After each step, check if you're getting close to the goal graph. After you finish executing your last action, compare `current_state` with the goal scene graph and make sure the nodes and relations match. If not, then retrace your steps. After you're done fixing your draft then output the final sequence.
+
+### Scene Graphs:
+<GRAPHS_HERE>
+
+### Output Format:
+Your output format should look like the content between the ----. It's important to wrap the final sequence between <begin_action_sequence> and <end_action_sequence> because I'll be using a regular expression to extract the action sequence. Do not number actions and use lower case for actions and parameters.
+
+-----
+<Draft work here with your explanations etc>
+
+Validation:
+State if your `current_state` graph matches the goal graph perfectly.
+
+Final Action Sequence:
+<begin_action_sequence>
+move(obj_a, obj_b, obj_c)
+open(obj_x)
+close(obj_y)
+.
+.
+.
+<end_action_sequence>
+----
+
+### Important Considerations:
+1. If a precondition is not met, identify and execute actions that will satisfy this precondition.
+2. An object cannot be moved if another object is on it. If necessary, move the top object to a temporary location first.
+3. After moving objects, ensure their final positions match the goal scene graph's structure.
+4. Simulate executing your proposed action and make sure the resulting graph matches the goal scene graph

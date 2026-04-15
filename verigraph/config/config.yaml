@@ -1,0 +1,62 @@
+defaults:
+  - _self_
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+hydra:
+  output_subdir: null
+  job:
+    chdir: false
+
+paths:
+  scenes_dir: data/scenes
+  base_log_dir: results
+  global_objects_path: data/global_objects.txt
+  gt_sg_path: data/scene_graphs/gt_sg.json
+  cached_predicted_sg_path: data/scene_graphs/cached.json
+  iterative_plan_prompt: verigraph/prompts/planning/iterative_plan_prompt_v3.txt
+  single_img_sg_prompt: verigraph/prompts/scene_graph/single_img_sg_prompt.txt
+  sg_instruction_pair_prompt: verigraph/prompts/scene_graph/sg_instruction_pair_sgg_prompt.txt
+  one_shot_plan_prompt: verigraph/prompts/planning/one_shot_plan_prompt_v3.txt
+  vila_img_img_pair: verigraph/prompts/vila/vila_img_img_pair.txt
+  vila_img_language_pair: verigraph/prompts/vila/vila_img_language_pair.txt
+  saycan_prompt: verigraph/prompts/saycan/say_can_prompt.txt
+  iterative_scratch_log_dir: iterative_log
+
+models:
+  api: gpt
+  vlm_model: gpt-4o
+  llm_model: gpt-4o
+
+scene: tableware
+api: gpt
+
+visualization:
+  plot_graph_images: true
+
+task:
+  task_name: language
+  num_runs: 1
+  tasks_file: data/tasks/all_tasks.json
+  n_tasks: 0
+  difficulty: null
+  shuffle: true
+  error_threshold: 5
+  num_steps_per_call: 3
+  method: iterative
+  task_ids: null
+  sleep_between_runs_mins: 1.0
+
+sgg:
+  scene: ${scene}
+  api: ${api}
+  model: gpt-4o
+
+execution:
+  online: false
+  robot_server_address: "tcp://localhost:5555"
+  timeout_ms: 120000
+  max_retries: 0
+  start_at_idx: 0
+  plan_path: ""
+  task_id: null

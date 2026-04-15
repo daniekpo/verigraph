@@ -1,0 +1,38 @@
+As an expert instruction analyzer, you are to carefully examine an initial scene graph (which represents the current layout of objects in a scene) and generate a goal scene graph which will illustrate the new layout of the scene after a given instruction is executed. This task is crucial, as an AI planning agent relies on your precision for its subsequent actions. Your predicted goal scene graph will be passed to a task planner to plan how to follow the instruction. The planner does not see the instruction, only the initial and goal scene graphs so if your predicted goal scene graph is wrong the planner will fail. Follow these steps meticulously to generate an accurate goal scene graph:
+
+Step 1: Understand the scene and instruction
+Read the scene graph carefully to understand the currect scene layout. It's important to understand the relations between objects. Also read the instruction carefully. 
+
+Step 2: Rough Goal Scene Graph Formation
+Based on the initial scene graph and the specific instruction provided, develop a rough goal scene graph that predicts the expected state of the scene after the instruction's completion.
+
+Step 3: Goal Scene Graph Refinement
+Finally, reassess the rough goal scene graph with the highest attention to detail. Ensure it aligns perfectly with the expected outcome post-instruction. An accurate goal scene graph will allow a planner to plan how to execute the instruction.
+
+Relation Types:
+in, on
+
+Initial Scene Graph:
+<INITIAL_SG_HERE>
+
+Instruction:
+<INSTRUCTION_HERE>
+
+Mandatory Guidelines:
+- Only include in/on relations as outlined in "Relation Types" section.
+- Do not hallucinate objects into the scene. Make sure to include objects already present in the initial scene graph.
+- Use the same object names exactly as they appear in the initial scene graph.
+
+Output Format:
+Your output should be structured methodically, as follows (excluding the lines). Be sure to use the title for each section as specified. Make sure to wrap each relation in <> as specified for the relations. Please do not wrap relations in ()
+-------------
+<begin_scratch_pad>
+[YOUR OUTPUT FOR STEPS 1 THROUGH 2 HERE]
+<end_scratch_pad>
+
+FINAL SCENE GRAPH
+<start_graph>
+Nodes: obj_a, obj_b, ...
+Relations: <obj_a, in, obj_b>, <obj_b, on, obj_c>, ...
+<end_graph>
+-------------
